@@ -3,10 +3,10 @@ import { Image } from 'astro:assets';
 import Seite from '../layouts/Seite.astro';
 import Lageplan from '../components/Lageplan.astro';
 import { pfad } from '../data/pfad';
-import { naechsteChilbi, programm, lageplan } from '../data/chilbi';
+import { naechsteChilbi, programm, lageplan, standort } from '../data/chilbi';
 import schaukel from '../assets/fotos/schiffschaukel.jpg';
 import nacht from '../assets/fotos/karussell-nacht.jpg';
-import karussell from '../assets/fotos/karussell.jpg';
+import wil from '../assets/fotos/wil.jpg';
 import marroni from '../assets/fotos/marroni.jpg';
 import kafi from '../assets/fotos/kafi-wystube.jpg';
 // Die Chilbi ist am Wochenende des ersten Oktobersonntags: Samstag, Sonntag, Montag.
@@ -24,7 +24,7 @@ const fotos = [
       <h1>Chilbi Wil</h1>
       <p class="datum">{naechsteChilbi.datum}</p>
     </div>
-    <div class="bild"><Image src={karussell} alt="Karussell mit rot-weiss gestreiftem Dach auf der Dorfstrasse von Wil" widths={[500, 900, 1400, 2000]} sizes="(max-width: 50rem) 100vw, 55vw" loading="eager" fetchpriority="high" /></div>
+    <div class="bild"><Image src={wil} alt="Blick über die Reben auf das Dorf Wil mit der Kirche" widths={[500, 900, 1400, 1843]} sizes="(max-width: 50rem) 100vw, 55vw" loading="eager" fetchpriority="high" /></div>
     <div class="text">
       <p class="lead">Ein feines Znacht, eine genussvolle Weindegustation oder gemütliches Beisammensein: Wir laden Sie herzlich zu unserer traditionellen Chilbi im Dorfkern von Wil ZH ein.</p>
       <div class="knoepfe">
@@ -50,8 +50,8 @@ const fotos = [
         <div>
           <h3>{t.tag} <span>{ersterSonntag - 1 + i}. Oktober</span></h3>
           <ul>
-            {t.punkte.map((p) => (
-              <li><b>{p.zeit}</b><span>{p.was}{p.wo && <span class="wo">, {p.wo}</span>}</span></li>
+            {t.punkte.map((p) => ({ ...p, karte: standort(p) })).map((p) => (
+              <li><b>{p.zeit}</b><span>{p.was}{p.wo && <span class="wo">, {p.karte ? <a href={`#${p.karte.anker}`} title="Auf der Karte zeigen"><span class="fest"><i class={p.karte.farbe}>{p.karte.zeichen}</i>{p.wo!.split(' ')[0]}</span>{p.wo!.slice(p.wo!.split(' ')[0].length)}</a> : p.wo}</span>}</span></li>
             ))}
           </ul>
         </div>
@@ -72,7 +72,7 @@ const fotos = [
   .titel { grid-area: 2 / 1; }
   .text { grid-area: 3 / 1; }
   .bild { grid-area: 1 / 2 / -1 / 3; position: relative; overflow: hidden; border-bottom-left-radius: clamp(5rem, 14vw, 14rem); }
-  .bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
   h1 { font-size: clamp(3.4rem, 7.6vw, 7rem); line-height: .95; letter-spacing: -.035em; }
   .datum { font: 700 clamp(1.6rem, 3vw, 2.7rem)/1.15 var(--schild); letter-spacing: -.015em; color: var(--rot); margin: .5em 0 0; }
   .text { margin-top: 1.75rem; }
@@ -88,7 +88,12 @@ const fotos = [
   .tage ul { list-style: none; margin: 0; padding: 0; }
   .tage li { display: grid; grid-template-columns: 5.6rem 1fr; gap: .75rem; padding-block: .4rem; line-height: 1.4; }
   .tage b { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .wo { color: var(--grau); }
+  .wo, .wo a { color: var(--grau); }
+  .fest { white-space: nowrap; }
+  .wo a { text-underline-offset: .2em; }
+  .wo a:hover { color: var(--tinte); }
+  .wo i { display: inline-block; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--rot); color: #fff; font: 700 .76rem/1.4rem var(--schild); text-align: center; vertical-align: .08em; margin-right: .3rem; }
+  .wo .gruen { background: #0f8a49; } .wo .grau { background: #565554; } .wo .gelb { background: #f2a900; color: var(--tinte); } .wo .blau { background: #17539b; }
   .fotos { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: clamp(2rem, 5vw, 4rem); }
   .fotos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   @media (max-width: 60rem) { .tage { grid-template: none / 1fr; } .tage > :nth-child(2) { grid-area: auto; } }

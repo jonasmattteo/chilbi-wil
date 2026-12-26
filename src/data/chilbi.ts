@@ -21,7 +21,8 @@ export const anmeldung = {
 /** Kontaktadresse. Solange sie leer ist, zeigt die Seite keinen Kontakt-Abschnitt. */
 export const kontaktEmail = 'info@chilbi-wil.ch';
 
-export interface Punkt { zeit: string; was: string; wo?: string }
+/** ort: Name auf dem Lageplan, falls er anders lautet als `wo`. Damit verlinkt das Programm auf die Karte. */
+export interface Punkt { zeit: string; was: string; wo?: string; ort?: string }
 export const programm: { jahr: number; tage: { tag: string; punkte: Punkt[] }[] } = {
   jahr: 2026,
   tage: [
@@ -36,7 +37,7 @@ export const programm: { jahr: number; tage: { tag: string; punkte: Punkt[] }[] 
     {
       tag: 'Sonntag',
       punkte: [
-        { zeit: '10:00 Uhr', was: 'Chilbi-Gottesdienst', wo: 'Kafistube, Weingut Neukom' },
+        { zeit: '10:00 Uhr', was: 'Chilbi-Gottesdienst', wo: 'Kafistube, Weingut Neukom', ort: 'Frauenturnverein' },
         { zeit: 'ab 11 Uhr', was: 'Festbetrieb' },
         { zeit: '12:00 Uhr', was: 'Ländlerformation Raphael Fuchs & Co', wo: 'TV-Beiz' },
         { zeit: '12:30 Uhr', was: 'Platzkonzert Steelband', wo: 'Füürwehr-Trotte' },
@@ -50,7 +51,7 @@ export const programm: { jahr: number; tage: { tag: string; punkte: Punkt[] }[] 
       tag: 'Montag',
       punkte: [
         { zeit: 'ab 17 Uhr', was: 'Festbetrieb' },
-        { zeit: '20:00 Uhr', was: 'Guggenmusik Spectaculus', wo: 'Lambo Bierwagen' },
+        { zeit: '20:00 Uhr', was: 'Guggenmusik Spectaculus', wo: 'Lambo Bierwagen', ort: 'Club Lambo' },
         { zeit: 'ab 20 Uhr', was: 'Musik in vielen Beizli' },
       ],
     },
@@ -140,6 +141,26 @@ export const lageplan: { jahr: number; gruppen: Gruppe[] } = {
     },
   ],
 };
+
+/** Gruppen mit dem Zeichen, das auf Karte, Liste und Flyer im Punkt steht: fortlaufende Nummer oder H, WC, i. */
+const zeichen: Record<string, string> = { 'Haltestelle Postauto und Festbus': 'H', WC: 'WC', Information: 'i' };
+let nummer = 0;
+export const gruppen = lageplan.gruppen.map((g) => ({
+  ...g,
+  orte: g.orte.map((o) => ({
+    ...o,
+    zeichen: zeichen[o.name] ?? String(++nummer),
+    anker: 'ort-' + o.name.toLowerCase().replace(/[^a-zäöüé0-9]+/g, '-'),
+  })),
+}));
+
+/** Standort eines Programmpunkts auf der Karte. Ein Tippfehler in `ort` bricht den Bau ab, statt den Link still wegzulassen. */
+export function standort(p: Punkt) {
+  const name = p.ort ?? p.wo;
+  const treffer = gruppen.flatMap((g) => g.orte.map((o) => ({ ...o, farbe: g.farbe }))).find((o) => o.name === name);
+  if (p.ort && !treffer) throw new Error(`Programm: «${p.ort}» steht nicht auf dem Lageplan.`);
+  return treffer;
+}
 
 /** Abfahrten ab Haltestelle an der Chilbi. Jedes Jahr mit dem Fahrplan abgleichen. */
 export const bus = {
