@@ -8,13 +8,13 @@ const gruppen = lageplan.gruppen.map((g, gi) => ({ ...g, orte: g.orte.map((o, oi
 <div class="lageplan">
   <div class="halt">
     <!-- Die Liste nebenan enthält dieselben Angaben für Tastatur und Screenreader. -->
-    <div class="karte" aria-hidden="true">
+    <div class="karte" aria-hidden="true"><div class="blatt">
       <img src={pfad('karte.svg')} alt="" width={k.breite} height={k.hoehe} loading="lazy" />
       {gruppen.map((g) => g.orte.map((o) => o.punkte.map(([x, y]) => (
         <button type="button" tabindex="-1" class:list={['punkt', g.farbe]} data-ort={o.id} style={`left:${px(x).toFixed(2)}%;top:${py(y).toFixed(2)}%`}></button>
       ))))}
       <div class="info" hidden><strong></strong><span></span></div>
-    </div>
+    </div></div>
     <p class="quelle">Karte: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></p>
   </div>
   <div class="liste">
@@ -51,7 +51,9 @@ const gruppen = lageplan.gruppen.map((g, gi) => ({ ...g, orte: g.orte.map((o, oi
     info.children[0].textContent = e.dataset.name!;
     info.children[1].textContent = e.dataset.angebot ?? '';
     const x = an.offsetLeft, halb = info.offsetWidth / 2;
-    info.style.left = `${Math.min(Math.max(x, halb + 6), karte.clientWidth - halb - 6)}px`;
+    // Das Kartenblatt ist breiter als der Bildschirm und steht links über.
+    const links = info.parentElement!.getBoundingClientRect().left - karte.getBoundingClientRect().left;
+    info.style.left = `${Math.min(Math.max(x, halb + 6 - links), karte.clientWidth - halb - 6 - links)}px`;
     info.style.top = `${an.offsetTop}px`;
     info.classList.toggle('unten', an.offsetTop < info.offsetHeight + 30);
   }
@@ -77,12 +79,14 @@ const gruppen = lageplan.gruppen.map((g, gi) => ({ ...g, orte: g.orte.map((o, oi
 </script>
 <style>
   .rot { --c: #d3472f } .gruen { --c: #13a457 } .grau { --c: #565554 } .gelb { --c: #f2a900 } .blau { --c: #17539b }
-  .lageplan { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem clamp(1.5rem, 3vw, 3rem); align-items: start; }
-  .karte { position: relative; overflow: hidden; }
-  .quelle { margin: .5rem 0 0; font-size: .85rem; color: var(--grau); }
+  /* Die Karte läuft über die ganze Breite. Ihre Höhe zeigt immer mindestens 1320 Einheiten rund um die Punkte. */
+  .halt { margin: 0 calc(50% - 50cqw) 2.5rem; }
+  .karte { position: relative; overflow: hidden; height: min(131cqw, 58rem); }
+  .blatt { position: absolute; top: 0; left: 50%; translate: -50%; height: 100%; aspect-ratio: 4800 / 1730; }
+  .quelle { margin: .5rem max(var(--rand), calc((100cqw - var(--breite)) / 2)) 0; font-size: .85rem; color: var(--grau); }
   .quelle a { color: inherit; }
-  .karte > img { width: 100%; }
-  .punkt { all: unset; position: absolute; width: 4.1%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px #fff; cursor: pointer; transition: scale .18s, opacity .18s; }
+  .blatt > img { width: 100%; height: 100%; max-width: none; }
+  .punkt { all: unset; position: absolute; width: 1.05%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px #fff; cursor: pointer; transition: scale .18s, opacity .18s; }
   .punkt::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
   .aktiv .punkt:not(.an) { opacity: .4; }
   .punkt.an { scale: 1.45; z-index: 2; }
@@ -90,7 +94,7 @@ const gruppen = lageplan.gruppen.map((g, gi) => ({ ...g, orte: g.orte.map((o, oi
   .info.unten { translate: -50% 1.35rem; }
   .info[hidden] { display: none; }
   .info strong, .info span { display: block; }
-  .liste { columns: 2; column-gap: 1.25rem; }
+  .liste { columns: 4; column-gap: 1.5rem; }
   .liste section { margin-bottom: 1.75rem; }
   .liste h3 { break-after: avoid; margin-bottom: .35rem; }
   .liste .hinweis { margin: 0 0 .25rem; }
@@ -103,7 +107,7 @@ const gruppen = lageplan.gruppen.map((g, gi) => ({ ...g, orte: g.orte.map((o, oi
   .liste button[aria-pressed='true'] { background: var(--tinte); color: #fff; }
   .liste button[aria-pressed='true'] small { color: #d9dcdf; }
   .liste button:focus-visible { outline: 3px solid var(--tinte); }
-  @media (max-width: 72rem) { .liste { columns: 1; } }
-  @media (max-width: 60rem) { .liste { columns: 2; } .halt { max-width: 42rem; } .lageplan { grid-template-columns: minmax(0, 1fr); } .punkt { width: 4.8%; } }
+  @media (max-width: 64rem) { .liste { columns: 3; } }
+  @media (max-width: 48rem) { .liste { columns: 2; } .punkt { width: 1.18%; } }
   @media (max-width: 36rem) { .liste { columns: 1; } }
 </style>

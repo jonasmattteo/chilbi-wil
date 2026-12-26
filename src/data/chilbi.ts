@@ -62,7 +62,7 @@ export const programm: { jahr: number; tage: { tag: string; punkte: Punkt[] }[] 
  * punkte: Pixel [x, y] auf dem Flyer-Plan 2026 (1349 × 1916). `kartenausschnitt`
  * sagt, welcher Teil davon in public/karte.svg zu sehen ist.
  */
-export const kartenausschnitt = { x: 290, y: 85, breite: 1080, hoehe: 1670 };
+export const kartenausschnitt = { x: -1300, y: 40, breite: 4800, hoehe: 1730 };
 export interface Standort { name: string; angebot?: string; punkte: [number, number][] }
 export interface Gruppe { titel: string; hinweis?: string; farbe: string; orte: Standort[] }
 export const lageplan: { jahr: number; gruppen: Gruppe[] } = {
@@ -107,7 +107,7 @@ export const lageplan: { jahr: number; gruppen: Gruppe[] } = {
         { name: 'Handwerk, Mony Siegrist', punkte: [[615, 375]] },
         { name: 'Glasritzen', punkte: [[692, 627]] },
         { name: 'Gemeindebibliothek', punkte: [[794, 597]] },
-        { name: 'Töffli-Egge', angebot: 'Etwas weiter die Strasse entlang', punkte: [[1236, 602]] },
+        { name: 'Töffli-Egge', angebot: 'Bächerwiesstrasse', punkte: [[1640, 483]] },
         { name: 'Kreativ-Gschänkli', punkte: [[734, 784]] },
         { name: 'Bienenstand, Erika Zollinger', punkte: [[875, 950]] },
         { name: 'Kinderflohmarkt', punkte: [[786, 1010]] },
