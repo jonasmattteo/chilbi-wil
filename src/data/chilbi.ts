@@ -19,7 +19,7 @@ export const anmeldung = {
 };
 
 /** Kontaktadresse. Solange sie leer ist, zeigt die Seite keinen Kontakt-Abschnitt. */
-export const kontaktEmail = '';
+export const kontaktEmail = 'info@chilbi-wil.ch';
 
 export interface Punkt { zeit: string; was: string; wo?: string }
 export const programm: { jahr: number; tage: { tag: string; punkte: Punkt[] }[] } = {

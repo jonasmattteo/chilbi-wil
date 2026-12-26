@@ -3,7 +3,7 @@ import '@fontsource-variable/inter-tight';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { pfad } from '../data/pfad';
-import { naechsteChilbi } from '../data/chilbi';
+import { kontaktEmail, naechsteChilbi } from '../data/chilbi';
 
 interface Props { titel?: string; beschreibung: string }
 const { titel, beschreibung } = Astro.props;
@@ -59,7 +59,7 @@ const event = {
       <!-- Hügel aus dem Logo -->
       <svg class="huegel" viewBox="0 0 1400 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 171V150C90 70 190 22 340 9C620 -14 960 40 1400 128V171Z" /></svg>
       <div class="huelle fuss">
-        <p><strong>Chilbiverein Wil</strong><br />8196 Wil ZH</p>
+        <p><strong>Chilbiverein Wil</strong><br />8196 Wil ZH{kontaktEmail && <><br /><a href={`mailto:${kontaktEmail}`}>{kontaktEmail}</a></>}</p>
         <p>Nächste Chilbi<br /><strong>{naechsteChilbi.datum}</strong></p>
         <p><a href={pfad('verein/')}>Verein und Vorstand</a><br /><a href={pfad('anmeldung/')}>Stand oder Beizli anmelden</a></p>
       </div>
