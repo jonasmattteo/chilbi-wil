@@ -32,11 +32,11 @@ const logo = (n: string) => logos[`../assets/logos/${n}`].default;
 <style>
   section + section { margin-top: 3rem; }
   ul { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
-  .karte { background: #fff; height: 100%; min-height: 12rem; padding: 1.25rem; display: grid; grid-template-rows: 7rem auto; gap: 1rem; border-radius: 4px; color: var(--tinte); }
-  a.karte:hover { box-shadow: 0 0 0 3px var(--sonne); }
+  .karte { background: #fff; box-shadow: 0 0 0 1px #dcdfe3; height: 100%; min-height: 12rem; padding: 1.25rem; display: grid; grid-template-rows: 7rem auto; gap: 1rem; color: var(--tinte); }
+  a.karte:hover { box-shadow: 0 0 0 3px var(--rot); }
   .logo { display: grid; place-items: center; min-width: 0; }
   .logo img { max-height: 7rem; width: auto; max-width: 100%; object-fit: contain; }
-  .ersatz { font: 800 1.7rem/1.1 var(--schild); text-align: center; color: var(--laden); }
+  .ersatz { font: 750 1.6rem/1.1 var(--schild); text-align: center; color: var(--tinte); }
   .karte:has(.ersatz) { grid-template-rows: 1fr; text-decoration: none; }
   .name { font-weight: 700; }
 </style>

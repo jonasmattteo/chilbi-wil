@@ -1,11 +1,7 @@
 ---
-import '@fontsource/sansita/700.css';
-import '@fontsource/sansita/800.css';
-import '@fontsource/sansita/900.css';
-import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/inter';
 import '../styles/global.css';
-import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
 import { pfad } from '../data/pfad';
 import { naechsteChilbi } from '../data/chilbi';
 
@@ -15,7 +11,7 @@ const seitentitel = titel ? `${titel} – Chilbi Wil ZH` : `Chilbi Wil ZH, ${nae
 const url = new URL(Astro.url.pathname, Astro.site);
 const bild = new URL(pfad('teilen.jpg'), Astro.site);
 const menue = [
-  ['', 'Programm'], ['lageplan/', 'Lageplan'], ['anfahrt/', 'Anfahrt'],
+  ['#lageplan', 'Lageplan'], ['#programm', 'Programm'], ['anfahrt/', 'Anfahrt'],
   ['verein/', 'Verein'], ['links/', 'Links'], ['anmeldung/', 'Anmeldung'],
 ];
 const event = {
@@ -32,9 +28,9 @@ const event = {
     <title>{seitentitel}</title>
     <meta name="description" content={beschreibung} />
     <link rel="canonical" href={url} />
-    <link rel="icon" type="image/png" href={pfad('favicon.png')} />
+    <link rel="icon" type="image/svg+xml" href={pfad('favicon.svg')} />
     <link rel="sitemap" href={pfad('sitemap-index.xml')} />
-    <meta name="theme-color" content="#9a2c1e" />
+    <meta name="theme-color" content="#d3472f" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_CH" />
     <meta property="og:title" content={seitentitel} />
@@ -48,7 +44,7 @@ const event = {
     <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
     <header>
       <div class="huelle kopf">
-        <a class="logo" href={pfad()}><Image src={logo} alt="Chilbi Wil, Startseite" width={101} height={70} densities={[1, 2]} loading="eager" /></a>
+        {titel && <a class="logo" href={pfad()}><img src={pfad('logo.svg')} alt="Chilbi Wil, Startseite" width="124" height="70" /></a>}
         <nav aria-label="Hauptmenü">
           <ul>
             {menue.map(([p, name]) => (
@@ -60,6 +56,8 @@ const event = {
     </header>
     <main id="inhalt"><slot /></main>
     <footer>
+      <!-- Hügel aus dem Logo -->
+      <svg class="huegel" viewBox="0 0 1400 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 171V150C90 70 190 22 340 9C620 -14 960 40 1400 128V171Z" /></svg>
       <div class="huelle fuss">
         <p><strong>Chilbiverein Wil</strong><br />8196 Wil ZH</p>
         <p>Nächste Chilbi<br /><strong>{naechsteChilbi.datum}</strong></p>
@@ -69,19 +67,20 @@ const event = {
   </body>
 </html>
 <style>
-  header { background: #fff; }
+  header { background: #fff; position: relative; z-index: 2; }
   .kopf { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 2rem; padding-block: .75rem; }
-  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 0; padding: 0; }
-  nav a { display: block; padding: .5rem 0; color: var(--tinte); text-decoration: none; font-weight: 600; border-bottom: 3px solid transparent; }
-  nav a:hover { border-color: var(--sonne); }
-  nav a[aria-current] { border-color: var(--riegel); }
-  footer { background: var(--laden); color: #fff; }
-  footer a { color: #fff; }
-  .fuss { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; padding-block: 2.5rem; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; }
+  nav a { display: block; padding: .5rem 0; color: var(--tinte); text-decoration: none; font-weight: 600; box-shadow: inset 0 0 0 var(--rot); }
+  nav a:hover { color: var(--rot-text); }
+  nav a[aria-current] { color: var(--rot-text); box-shadow: inset 0 -3px 0 var(--rot); }
+  .huegel { display: block; width: 100%; height: clamp(3.5rem, 11vw, 10rem); fill: var(--gruen); margin-bottom: -1px; }
+  .fuss { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; padding-block: 1.5rem 2.5rem; }
+  footer .fuss { position: relative; }
+  footer { background: linear-gradient(var(--gruen), var(--gruen)) bottom / 100% calc(100% - clamp(3.5rem, 11vw, 10rem)) no-repeat; }
+  footer a { color: var(--tinte); }
   .fuss p { margin: 0; }
   @media (max-width: 44rem) {
-    .logo img { width: 78px; height: auto; }
-    .kopf { padding-bottom: .5rem; }
+    .logo img { width: 96px; height: auto; }
     nav { width: 100%; }
     ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 1rem; }
   }

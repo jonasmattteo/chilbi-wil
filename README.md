@@ -16,7 +16,7 @@ Alles steht in `src/data/chilbi.ts`:
 3. `anmeldung`: neuer Formularlink und `jahr`. Erst dann erscheint der Knopf.
 4. `verein.gv`: Datum der Generalversammlung.
 
-Neuer Lageplan: Bild in `src/assets/` ablegen, Import in `src/pages/lageplan.astro` ändern und x/y der Standorte nachführen.
+Lageplan: Die Karte `src/assets/karte.png` ist unbeschriftet, die Punkte kommen aus `lageplan` in `src/data/chilbi.ts`. Solange der Flyer-Plan denselben Ausschnitt zeigt, genügt es, Namen und Koordinaten (Pixel auf dem Flyer-Plan) nachzuführen.
 
 ## Veröffentlichen
 

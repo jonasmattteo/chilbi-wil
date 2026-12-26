@@ -57,69 +57,85 @@ export const programm: { jahr: number; tage: { tag: string; punkte: Punkt[] }[] 
   ],
 };
 
-/** Standorte auf dem Lageplan. x/y: Pixel auf src/assets/lageplan-2026.png (1349 × 1916). */
-export interface Standort { name: string; angebot?: string; nr?: number; x: number; y: number }
-export const lageplan: { jahr: number; gruppen: { titel: string; farbe: string; orte: Standort[] }[] } = {
+/**
+ * Standorte auf dem Lageplan.
+ * punkte: Pixel [x, y] auf dem Flyer-Plan 2026 (1349 × 1916). `kartenausschnitt`
+ * sagt, welcher Teil davon in src/assets/karte.png zu sehen ist.
+ */
+export const kartenausschnitt = { x: 200, y: 40, breite: 1149, hoehe: 1750 };
+export interface Standort { name: string; angebot?: string; punkte: [number, number][] }
+export interface Gruppe { titel: string; hinweis?: string; farbe: string; orte: Standort[] }
+export const lageplan: { jahr: number; gruppen: Gruppe[] } = {
   jahr: 2026,
   gruppen: [
     {
       titel: 'Beizli und Verpflegung',
       farbe: 'rot',
       orte: [
-        { name: 'Musiker-Chnelle', angebot: 'Ochs am Spiess', x: 721, y: 288 },
-        { name: 'Club Lambo', angebot: 'Bierwagen', x: 921, y: 577 },
-        { name: 'Berliner', x: 665, y: 487 },
-        { name: 'Chnuschperwägeli', angebot: 'Confiserie', x: 768, y: 525 },
-        { name: 'Indian Food', x: 874, y: 657 },
-        { name: 'Giuseppe Miceli', angebot: 'Marroni', x: 790, y: 679 },
-        { name: 'Gin Garage', x: 740, y: 868 },
-        { name: 'Gini with the bottles', x: 740, y: 941 },
-        { name: 'Zur Scharfen Schare', angebot: 'Holzofen-Pizza', x: 840, y: 870 },
-        { name: 'TV-Beiz', angebot: 'Raclette, Chnoblibrot', x: 558, y: 1106 },
-        { name: 'Kulturverein Wil ZH', angebot: 'Crêpes, Glacé (Ronkies)', x: 674, y: 1202 },
-        { name: 'Churros Gebäck', x: 948, y: 1164 },
-        { name: 'Apo-Verein', angebot: 'Baked Potatoes, Sausage Rolls, Irish Drinks', x: 643, y: 1420 },
-        { name: 'Füürwehr-Trotte', angebot: 'Pommes, Grill', x: 1150, y: 1517 },
-        { name: 'Frauenturnverein', angebot: 'Kafistube', x: 796, y: 1540 },
+        { name: 'Musiker-Chnelle', angebot: 'Ochs am Spiess', punkte: [[721, 288]] },
+        { name: 'Club Lambo', angebot: 'Bierwagen', punkte: [[921, 577]] },
+        { name: 'Berliner', punkte: [[665, 487]] },
+        { name: 'Chnuschperwägeli', angebot: 'Confiserie', punkte: [[768, 525]] },
+        { name: 'Indian Food', punkte: [[874, 657]] },
+        { name: 'Giuseppe Miceli', angebot: 'Marroni', punkte: [[790, 679]] },
+        { name: 'Gin Garage', punkte: [[740, 868]] },
+        { name: 'Gini with the bottles', punkte: [[740, 941]] },
+        { name: 'Zur Scharfen Schare', angebot: 'Holzofen-Pizza', punkte: [[840, 870]] },
+        { name: 'TV-Beiz', angebot: 'Raclette, Chnoblibrot', punkte: [[558, 1106]] },
+        { name: 'Kulturverein Wil ZH', angebot: 'Crêpes, Glacé (Ronkies)', punkte: [[674, 1202]] },
+        { name: 'Churros Gebäck', punkte: [[948, 1164]] },
+        { name: 'Apo-Verein', angebot: 'Baked Potatoes, Sausage Rolls, Irish Drinks', punkte: [[643, 1420]] },
+        { name: 'Füürwehr-Trotte', angebot: 'Pommes, Grill', punkte: [[1150, 1517]] },
+        { name: 'Frauenturnverein', angebot: 'Kafistube', punkte: [[796, 1540]] },
       ],
     },
     {
       titel: 'Weinbau',
       farbe: 'gruen',
       orte: [
-        { name: 'Wein- & Obstbau Lamprecht', angebot: 'Lachsbrötli', x: 982, y: 567 },
-        { name: 'Weingemeinschaft Baumann', angebot: 'Winzersuppe, Treberwurst', x: 558, y: 767 },
-        { name: 'Weingut Sonnenberg', angebot: 'Fischchnusperli', x: 777, y: 1164 },
-        { name: 'Weingut Neukom', angebot: 'Weindegu', x: 823, y: 1436 },
+        { name: 'Wein- & Obstbau Lamprecht', angebot: 'Lachsbrötli', punkte: [[982, 567]] },
+        { name: 'Weingemeinschaft Baumann', angebot: 'Winzersuppe, Treberwurst', punkte: [[558, 767]] },
+        { name: 'Weingut Sonnenberg', angebot: 'Fischchnusperli', punkte: [[777, 1164]] },
+        { name: 'Weingut Neukom', angebot: 'Weindegu', punkte: [[823, 1436]] },
       ],
     },
     {
       titel: 'Stände und Handwerk',
+      hinweis: 'Am Sonntag ab 11 Uhr',
       farbe: 'grau',
       orte: [
-        { nr: 1, name: 'Handwerk, Mony Siegrist', x: 615, y: 375 },
-        { nr: 2, name: 'Glasritzen', x: 692, y: 627 },
-        { nr: 3, name: 'Gemeindebibliothek', x: 794, y: 597 },
-        { nr: 4, name: 'Töffli-Egge', x: 1236, y: 602 },
-        { nr: 5, name: 'Kreativ-Gschänkli', x: 734, y: 784 },
-        { nr: 6, name: 'Bienenstand, Erika Zollinger', x: 875, y: 950 },
-        { nr: 7, name: 'Kinderflohmarkt', x: 786, y: 1010 },
-        { nr: 8, name: 'MOJUGA', x: 737, y: 1086 },
-        { nr: 9, name: 'Div. Handwerk, Käti Kruit', x: 969, y: 1291 },
-        { nr: 10, name: 'Webstube', x: 831, y: 1360 },
-        { nr: 11, name: 'Spielzeuge, Modas Moreta', x: 988, y: 1445 },
-        { nr: 12, name: 'Lockä-Werk, Irene Heller', x: 1078, y: 1568 },
-        { nr: 13, name: 'Trais Fluors', x: 1005, y: 1657 },
+        { name: 'Handwerk, Mony Siegrist', punkte: [[615, 375]] },
+        { name: 'Glasritzen', punkte: [[692, 627]] },
+        { name: 'Gemeindebibliothek', punkte: [[794, 597]] },
+        { name: 'Töffli-Egge', angebot: 'Etwas weiter die Strasse entlang', punkte: [[1236, 602]] },
+        { name: 'Kreativ-Gschänkli', punkte: [[734, 784]] },
+        { name: 'Bienenstand, Erika Zollinger', punkte: [[875, 950]] },
+        { name: 'Kinderflohmarkt', punkte: [[786, 1010]] },
+        { name: 'MOJUGA', punkte: [[737, 1086]] },
+        { name: 'Div. Handwerk, Käti Kruit', punkte: [[969, 1291]] },
+        { name: 'Webstube', punkte: [[831, 1360]] },
+        { name: 'Spielzeuge, Modas Moreta', punkte: [[988, 1445]] },
+        { name: 'Lockä-Werk, Irene Heller', punkte: [[1078, 1568]] },
+        { name: 'Trais Fluors', punkte: [[1005, 1657]] },
       ],
     },
     {
       titel: 'Bahnen und Spiel',
+      farbe: 'gelb',
+      orte: [
+        { name: 'Karussell', punkte: [[736, 366]] },
+        { name: 'Schiessbude', punkte: [[756, 452]] },
+        { name: 'Schiffschaukel', punkte: [[981, 642]] },
+        { name: 'Hüpfburg', punkte: [[1173, 1631]] },
+      ],
+    },
+    {
+      titel: 'Gut zu wissen',
       farbe: 'blau',
       orte: [
-        { name: 'Karussell', x: 736, y: 366 },
-        { name: 'Schiessbude', x: 756, y: 452 },
-        { name: 'Schiffschaukel', x: 981, y: 642 },
-        { name: 'Hüpfburg', x: 1173, y: 1631 },
+        { name: 'Haltestelle Postauto und Festbus', punkte: [[795, 132]] },
+        { name: 'WC', punkte: [[806, 315], [856, 527], [627, 1102], [867, 1515], [1241, 1540]] },
+        { name: 'Information', punkte: [[715, 197], [866, 598], [906, 1706]] },
       ],
     },
   ],
