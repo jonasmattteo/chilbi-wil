@@ -18,6 +18,8 @@ Alles steht in `src/data/chilbi.ts`:
 
 Lageplan: Die Karte `public/karte.svg` ist aus OpenStreetMap-Daten gezeichnet und unbeschriftet (der Hinweis «© OpenStreetMap» muss stehen bleiben), die Punkte kommen aus `lageplan` in `src/data/chilbi.ts`. Solange der Flyer-Plan denselben Ausschnitt zeigt, genügt es, Namen und Koordinaten (Pixel auf dem Flyer-Plan) nachzuführen.
 
+Die Seite besteht aus einer einzigen Seite mit Sprungpunkten (`#lageplan`, `#programm`, `#anfahrt`, `#verein`, `#links`, `#anmeldung`). Die früheren Adressen wie `/verein/` leiten dorthin weiter.
+
 ## Veröffentlichen
 
 Jeder Push auf `main` baut und veröffentlicht die Seite (`.github/workflows/deploy.yml`).

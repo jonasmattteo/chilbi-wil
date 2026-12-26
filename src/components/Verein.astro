@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import brunnen from '../assets/fotos/brunnen.jpg';
+import { pfad } from '../data/pfad';
+import { verein } from '../data/chilbi';
+---
+<section class="huelle abschnitt" id="verein">
+  <div class="geschichte">
+    <div>
+      <h2>Verein</h2>
+      <p class="lead">Die Chilbi findet seit vielen Jahren am ersten Wochenende im Oktober statt. Den Chilbiverein gibt es seit 2008.</p>
+      <p>Ins Leben gerufen haben den Anlass vor Jahrzehnten die Weinbauern, um ihre Weine anzupreisen. Nach und nach beteiligten sich die Vereine und sorgten mit Speis und Trank für das leibliche Wohl. Für sie war das ein lukrativer Zustupf in die Vereinskasse, und mit der traditionellen Schiffschaukel wurde daraus die Chilbi.</p>
+      <p>Mit der Zeit kamen immer mehr Fragen auf, wer an der Chilbi mitmachen darf. Darum wurde der Chilbiverein gegründet: Hier besprechen die Mitglieder das und stimmen darüber ab.</p>
+      <div class="fakten">
+        <div>
+          <h3>Vorstand</h3>
+          <dl>{verein.vorstand.map((v) => <div><dt>{v.amt}</dt><dd>{v.name}</dd></div>)}</dl>
+        </div>
+        <div>
+          <h3>Generalversammlung</h3>
+          <p>{verein.gv.datum}<br />{verein.gv.ort}</p>
+          <h3>Dokumente</h3>
+          <p><a href={pfad('dokumente/statuten.pdf')}>Statuten (PDF, 2008)</a><br /><a href={pfad('dokumente/reglement.pdf')}>Reglement (PDF, 2008)</a></p>
+        </div>
+      </div>
+    </div>
+    <Image src={brunnen} alt="Dorfbrunnen, für die Chilbi mit Sonnenblumen geschmückt" widths={[400, 800]} sizes="(max-width: 50rem) 100vw, 30vw" />
+  </div>
+</section>
+<style>
+  .geschichte { display: grid; grid-template-columns: 7fr 4fr; gap: 2.5rem 4rem; align-items: start; }
+  .geschichte img { width: 100%; }
+  .fakten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 3rem; margin-top: 2rem; }
+  h3 { margin-bottom: .4rem; }
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding-block: .2rem; }
+  dt { color: var(--grau); }
+  dd { margin: 0; font-weight: 700; }
+  @media (max-width: 50rem) { .geschichte { grid-template-columns: 1fr; } }
+</style>

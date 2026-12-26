@@ -11,8 +11,8 @@ const seitentitel = titel ? `${titel} – Chilbi Wil ZH` : `Chilbi Wil ZH, ${nae
 const url = new URL(Astro.url.pathname, Astro.site);
 const bild = new URL(pfad('teilen.jpg'), Astro.site);
 const menue = [
-  ['#lageplan', 'Lageplan'], ['#programm', 'Programm'], ['anfahrt/', 'Anfahrt'],
-  ['verein/', 'Verein'], ['links/', 'Links'], ['anmeldung/', 'Anmeldung'],
+  ['#lageplan', 'Lageplan'], ['#programm', 'Programm'], ['#anfahrt', 'Anfahrt'],
+  ['#verein', 'Verein'], ['#links', 'Links'], ['#anmeldung', 'Anmeldung'],
 ];
 const event = {
   '@context': 'https://schema.org', '@type': 'Festival', name: `Chilbi Wil ${naechsteChilbi.jahr}`,
@@ -40,15 +40,16 @@ const event = {
     <meta name="twitter:card" content="summary_large_image" />
     {!titel && <script is:inline type="application/ld+json" set:html={JSON.stringify(event)} />}
   </head>
-  <body>
+  <body class:list={{ start: !titel }}>
     <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
-    <header>
+    <header id="kopf">
       <div class="huelle kopf">
-        <a class:list={["logo", { gross: !titel }]} href={pfad()}><img src={pfad('logo.svg')} alt="Chilbi Wil, Startseite" width="1420" height="803" /></a>
-        <nav aria-label="Hauptmenü">
+        <a class="logo" href={pfad()}><img src={pfad('logo.svg')} alt="Chilbi Wil, Startseite" width="1420" height="803" /></a>
+        <button type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+        <nav id="menue" aria-label="Hauptmenü">
           <ul>
             {menue.map(([p, name]) => (
-              <li><a href={pfad(p)} aria-current={Astro.url.pathname === pfad(p) ? 'page' : undefined}>{name}</a></li>
+              <li><a href={pfad(p)}>{name}</a></li>
             ))}
           </ul>
         </nav>
@@ -61,30 +62,70 @@ const event = {
       <div class="huelle fuss">
         <p><strong>Chilbiverein Wil</strong><br />8196 Wil ZH{kontaktEmail && <><br /><a href={`mailto:${kontaktEmail}`}>{kontaktEmail}</a></>}</p>
         <p>Nächste Chilbi<br /><strong>{naechsteChilbi.datum}</strong></p>
-        <p><a href={pfad('verein/')}>Verein und Vorstand</a><br /><a href={pfad('anmeldung/')}>Stand oder Beizli anmelden</a></p>
+        <p><a href={pfad('#verein')}>Verein und Vorstand</a><br /><a href={pfad('#anmeldung')}>Stand oder Beizli anmelden</a></p>
       </div>
     </footer>
+    <script>
+      const kopf = document.getElementById('kopf')!;
+      const knopf = kopf.querySelector('button')!;
+      const stand = () => kopf.classList.toggle('gescrollt', scrollY > 24);
+      const menue = (auf: boolean) => {
+        kopf.classList.toggle('offen', auf);
+        knopf.setAttribute('aria-expanded', String(auf));
+        knopf.textContent = auf ? 'Schliessen' : 'Menü';
+      };
+      // Im Menü den Abschnitt markieren, der gerade zu sehen ist.
+      const ziele = [...kopf.querySelectorAll<HTMLAnchorElement>('nav a')]
+        .map((a) => ({ a, el: document.getElementById(a.hash.slice(1)) })).filter((z) => z.el);
+      const markiere = () => {
+        const unten = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+        const hier = unten ? ziele.at(-1) : ziele.filter((z) => z.el!.getBoundingClientRect().top < innerHeight * .4).at(-1);
+        ziele.forEach((z) => z === hier ? z.a.setAttribute('aria-current', 'true') : z.a.removeAttribute('aria-current'));
+      };
+      stand(); markiere();
+      addEventListener('scroll', markiere, { passive: true });
+      addEventListener('scroll', stand, { passive: true });
+      knopf.addEventListener('click', () => menue(!kopf.classList.contains('offen')));
+      kopf.querySelector('nav')!.addEventListener('click', () => menue(false));
+      document.addEventListener('click', (e) => { if (!kopf.contains(e.target as Node)) menue(false); });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && kopf.classList.contains('offen')) { menue(false); knopf.focus(); } });
+    </script>
   </body>
 </html>
 <style>
-  header { background: #fff; position: relative; z-index: 2; }
-  .kopf { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 2rem; padding-block: .75rem; }
-  .logo img { width: 8.5rem; height: auto; }
-  .gross img { width: clamp(11rem, 17vw, 15rem); }
-  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; }
-  nav a { display: block; padding: .5rem 0; color: var(--tinte); text-decoration: none; font-weight: 600; box-shadow: inset 0 0 0 var(--rot); }
+  /* Der Kopf klebt oben: ganz oben durchsichtig, beim Scrollen wie Milchglas. */
+  header { position: fixed; inset: 0 0 auto; z-index: 10; transition: background-color .25s; }
+  header.gescrollt { background: rgb(255 255 255 / .55); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); }
+  .kopf { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: .75rem; }
+  .logo img { width: 8.5rem; height: auto; transition: width .25s; }
+  .start .logo img { width: clamp(10rem, 14vw, 13rem); }
+  header.gescrollt .logo img { width: 5.75rem; }
+  main { padding-top: 6.75rem; }
+  .start main { padding-top: 0; }
+  ul { list-style: none; display: flex; gap: 0 1.75rem; margin: 0; padding: 0; }
+  nav a { display: block; padding: .5rem 0; color: var(--tinte); text-decoration: none; font-weight: 600; }
   nav a:hover { color: var(--rot-text); }
   nav a[aria-current] { color: var(--rot-text); box-shadow: inset 0 -3px 0 var(--rot); }
+  button { display: none; font: 650 1rem/1 var(--schrift); color: #fff; background: var(--tinte); border: 0; padding: .85rem 1.1rem; cursor: pointer; }
   .huegel { display: block; width: 100%; height: clamp(3.5rem, 11vw, 10rem); fill: var(--gruen); margin-bottom: -1px; }
   .fuss { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; padding-block: 1.5rem 2.5rem; }
   footer .fuss { position: relative; }
   footer { background: linear-gradient(var(--gruen), var(--gruen)) bottom / 100% calc(100% - clamp(3.5rem, 11vw, 10rem)) no-repeat; }
   footer a { color: var(--tinte); }
   .fuss p { margin: 0; }
-  @media (max-width: 44rem) {
+  .fuss p, .fuss strong { white-space: nowrap; }
+  @media (max-width: 50rem) {
     .logo img { width: 6.5rem; }
-    .gross img { width: 11rem; }
-    nav { width: 100%; }
-    ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 1rem; }
+    .start .logo img { width: 8.5rem; }
+    header.gescrollt .logo img { width: 5.25rem; }
+    main { padding-top: 5.5rem; }
+    button { display: block; }
+    nav { display: none; position: absolute; inset: 100% 0 auto; background: #fff; padding: .25rem var(--rand) 1rem; box-shadow: 0 1.5rem 2rem rgb(0 0 0 / .12); }
+    header.offen { background: #fff; }
+    header.offen nav { display: block; }
+    ul { display: block; }
+    li + li { border-top: 1px solid #e3e5e8; }
+    nav a { padding: .85rem 0; font: 700 1.3rem/1.2 var(--schild); }
+    nav a[aria-current] { box-shadow: none; }
   }
 </style>

@@ -1,15 +1,11 @@
 ---
-import Seite from '../layouts/Seite.astro';
-import Kopfbild from '../components/Kopfbild.astro';
-import bild from '../assets/fotos/dorf.jpg';
 import { bus, naechsteChilbi } from '../data/chilbi';
 const karte = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Rüdlingerstrasse, 8196 Wil ZH');
 ---
-<Seite titel="Anfahrt" beschreibung="Mit Postauto und Festbus an die Chilbi Wil ZH: Haltestelle, Abfahrtszeiten und Karte.">
-  <Kopfbild titel="Anfahrt" bild={bild} alt="Blick auf Wil ZH mit Kirche und Rebberg" />
-  <section class="huelle abschnitt">
-    <h2>Mit dem Postauto</h2>
-    <p class="lead">Die Haltestelle für Postauto und Festbus ist an der Ecke Rüdlingerstrasse / Breitenmattstrasse. Es gilt das ZVV-Billett.</p>
+<section class="grau" id="anfahrt">
+  <div class="huelle abschnitt">
+    <h2>Anfahrt</h2>
+    <p class="lead">Am besten mit dem Postauto: Die Haltestelle für Postauto und Festbus ist an der Ecke Rüdlingerstrasse&nbsp;/ Breitenmattstrasse. Es gilt das ZVV-Billett.</p>
     <div class="linien">
       {bus.linien.map((l) => (
         <div>
@@ -24,12 +20,11 @@ const karte = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComp
       <a class="knopf" href="https://www.sbb.ch/de">Verbindung bei der SBB suchen</a>
       <a class="knopf zweit" href={karte}>Wil ZH in Google Maps öffnen</a>
     </div>
-  </section>
-</Seite>
+  </div>
+</section>
 <style>
-  h2 { margin-bottom: 1rem; }
-  .linien { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin: 2rem 0 1rem; max-width: 52rem; }
-  .linien > div { background: var(--hell); padding: 1.5rem; }
+  .linien { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin: 2rem 0 1rem; }
+  .linien > div { background: #fff; padding: 1.5rem; }
   .linien p { margin: 0; }
   .minute { display: flex; align-items: baseline; gap: .75rem; }
   .minute b { color: var(--rot); font: 750 4.5rem/1.1 var(--schild); }

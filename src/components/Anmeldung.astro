@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import koerbe from '../assets/fotos/koerbe.jpg';
+import { pfad } from '../data/pfad';
+import { anmeldung, kontaktEmail, naechsteChilbi } from '../data/chilbi';
+const offen = anmeldung.jahr === naechsteChilbi.jahr;
+---
+<section class="huelle abschnitt anmeldung" id="anmeldung">
+  <div>
+    <h2>Anmeldung</h2>
+    {offen ? (
+      <>
+        <p class="lead">Wilemer Vereine und Personen melden ihren Stand oder ihr Beizli für die Chilbi {naechsteChilbi.jahr} über das Online-Formular an.</p>
+        <p><a class="knopf" href={anmeldung.formular}>Anmeldeformular öffnen</a></p>
+      </>
+    ) : (
+      <p class="lead">Die Anmeldung für Stände und Beizli an der Chilbi {naechsteChilbi.jahr} ist noch nicht offen. Das Formular erscheint hier, sobald es bereit ist.</p>
+    )}
+    <h3>Wer mitmachen darf</h3>
+    <p>Zugelassen sind einheimische Privatpersonen und Vereine. Auswärtige sind nicht zugelassen. Mehr dazu steht im <a href={pfad('dokumente/reglement.pdf')}>Reglement (PDF)</a>.</p>
+    {kontaktEmail && <><h3>Kontakt</h3><p>Für spezielle Anfragen schreiben Sie uns an <a href={`mailto:${kontaktEmail}`}>{kontaktEmail}</a>.</p></>}
+  </div>
+  <Image src={koerbe} alt="Geflochtene Körbe an einem Marktstand" widths={[400, 800, 1200]} sizes="(max-width: 50rem) 100vw, 45vw" />
+</section>
+<style>
+  .anmeldung { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; align-items: center; }
+  .anmeldung img { width: 100%; }
+  h3 { margin: 1.75rem 0 .35rem; }
+  @media (max-width: 50rem) { .anmeldung { grid-template-columns: 1fr; } }
+</style>

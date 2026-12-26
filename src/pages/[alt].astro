@@ -1,0 +1,17 @@
+---
+// Früher eigene Seiten, jetzt Abschnitte der Startseite: alte Adressen springen dorthin.
+import { pfad } from '../data/pfad';
+export const getStaticPaths = () => ['lageplan', 'anfahrt', 'verein', 'links', 'anmeldung'].map((alt) => ({ params: { alt } }));
+const ziel = pfad(`#${Astro.params.alt}`);
+---
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chilbi Wil ZH</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(pfad(), Astro.site)} />
+    <meta http-equiv="refresh" content={`0;url=${ziel}`} />
+  </head>
+  <body><a href={ziel}>Weiter zur Chilbi Wil</a></body>
+</html>
