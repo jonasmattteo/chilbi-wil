@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import karte from '../assets/karte.png';
+import { pfad } from '../data/pfad';
 import { lageplan, kartenausschnitt as k } from '../data/chilbi';
 const px = (x: number) => ((x - k.x) / k.breite) * 100;
 const py = (y: number) => ((y - k.y) / k.hoehe) * 100;
@@ -10,12 +9,13 @@ const gruppen = lageplan.gruppen.map((g, gi) => ({ ...g, orte: g.orte.map((o, oi
   <div class="halt">
     <!-- Die Liste nebenan enthält dieselben Angaben für Tastatur und Screenreader. -->
     <div class="karte" aria-hidden="true">
-      <Image src={karte} alt="" widths={[500, 900, karte.width]} sizes="(max-width: 60rem) 100vw, 34rem" />
+      <img src={pfad('karte.svg')} alt="" width={k.breite} height={k.hoehe} loading="lazy" />
       {gruppen.map((g) => g.orte.map((o) => o.punkte.map(([x, y]) => (
         <button type="button" tabindex="-1" class:list={['punkt', g.farbe]} data-ort={o.id} style={`left:${px(x).toFixed(2)}%;top:${py(y).toFixed(2)}%`}></button>
       ))))}
       <div class="info" hidden><strong></strong><span></span></div>
     </div>
+    <p class="quelle">Karte: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></p>
   </div>
   <div class="liste">
     {gruppen.map((g) => (
@@ -68,27 +68,29 @@ const gruppen = lageplan.gruppen.map((g, gi) => ({ ...g, orte: g.orte.map((o, oi
   karte.addEventListener('click', () => waehle());
   eintraege.forEach((b) => b.addEventListener('click', () => {
     waehle(b.dataset.ort === gewaehlt ? undefined : b.dataset.ort);
-    // Auf dem Handy steht die Karte über der Liste.
-    if (gewaehlt && matchMedia('(max-width: 60rem)').matches) punkte.find((p) => p.dataset.ort === gewaehlt)!.scrollIntoView({ block: 'center' });
+    // Karte ins Bild holen, falls der Punkt gerade nicht sichtbar ist.
+    if (!gewaehlt) return;
+    const p = punkte.find((p) => p.dataset.ort === gewaehlt)!, y = p.getBoundingClientRect().top;
+    if (y < 90 || y > innerHeight - 40) p.scrollIntoView({ block: 'center' });
   }));
   addEventListener('resize', () => zeige(gewaehlt));
 </script>
 <style>
   .rot { --c: #d3472f } .gruen { --c: #13a457 } .grau { --c: #565554 } .gelb { --c: #f2a900 } .blau { --c: #17539b }
-  .lageplan { display: grid; grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: start; }
-  .halt { position: sticky; top: 1rem; }
-  .karte { position: relative; box-shadow: 0 0 0 1px #dcdfe3; }
-  @media (min-width: 60.01rem) { .karte { width: min(100%, calc((100vh - 2rem) * .6566)); } }
+  .lageplan { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem clamp(1.5rem, 3vw, 3rem); align-items: start; }
+  .karte { position: relative; overflow: hidden; }
+  .quelle { margin: .5rem 0 0; font-size: .85rem; color: var(--grau); }
+  .quelle a { color: inherit; }
   .karte > img { width: 100%; }
-  .punkt { all: unset; position: absolute; width: 4.3%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px #fff; cursor: pointer; transition: scale .18s, opacity .18s; }
+  .punkt { all: unset; position: absolute; width: 4.1%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px #fff; cursor: pointer; transition: scale .18s, opacity .18s; }
   .punkt::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
-  .aktiv .punkt:not(.an) { opacity: .35; }
+  .aktiv .punkt:not(.an) { opacity: .4; }
   .punkt.an { scale: 1.45; z-index: 2; }
   .info { position: absolute; z-index: 3; width: max-content; max-width: min(15rem, 80%); translate: -50% calc(-100% - 1.35rem); background: var(--tinte); color: #fff; padding: .55rem .8rem; line-height: 1.3; pointer-events: none; }
   .info.unten { translate: -50% 1.35rem; }
   .info[hidden] { display: none; }
   .info strong, .info span { display: block; }
-  .liste { columns: 2; column-gap: 2rem; }
+  .liste { columns: 2; column-gap: 1.25rem; }
   .liste section { margin-bottom: 1.75rem; }
   .liste h3 { break-after: avoid; margin-bottom: .35rem; }
   .liste .hinweis { margin: 0 0 .25rem; }
@@ -101,6 +103,7 @@ const gruppen = lageplan.gruppen.map((g, gi) => ({ ...g, orte: g.orte.map((o, oi
   .liste button[aria-pressed='true'] { background: var(--tinte); color: #fff; }
   .liste button[aria-pressed='true'] small { color: #d9dcdf; }
   .liste button:focus-visible { outline: 3px solid var(--tinte); }
-  @media (max-width: 60rem) { .lageplan { grid-template-columns: minmax(0, 1fr); } .halt { position: static; } .punkt { width: 4.8%; } }
+  @media (max-width: 72rem) { .liste { columns: 1; } }
+  @media (max-width: 60rem) { .liste { columns: 2; } .halt { max-width: 42rem; } .lageplan { grid-template-columns: minmax(0, 1fr); } .punkt { width: 4.8%; } }
   @media (max-width: 36rem) { .liste { columns: 1; } }
 </style>

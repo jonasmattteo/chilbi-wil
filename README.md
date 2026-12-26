@@ -16,7 +16,7 @@ Alles steht in `src/data/chilbi.ts`:
 3. `anmeldung`: neuer Formularlink und `jahr`. Erst dann erscheint der Knopf.
 4. `verein.gv`: Datum der Generalversammlung.
 
-Lageplan: Die Karte `src/assets/karte.png` ist unbeschriftet, die Punkte kommen aus `lageplan` in `src/data/chilbi.ts`. Solange der Flyer-Plan denselben Ausschnitt zeigt, genügt es, Namen und Koordinaten (Pixel auf dem Flyer-Plan) nachzuführen.
+Lageplan: Die Karte `public/karte.svg` ist aus OpenStreetMap-Daten gezeichnet und unbeschriftet (der Hinweis «© OpenStreetMap» muss stehen bleiben), die Punkte kommen aus `lageplan` in `src/data/chilbi.ts`. Solange der Flyer-Plan denselben Ausschnitt zeigt, genügt es, Namen und Koordinaten (Pixel auf dem Flyer-Plan) nachzuführen.
 
 ## Veröffentlichen
 

@@ -4,13 +4,13 @@ import Seite from '../layouts/Seite.astro';
 import Lageplan from '../components/Lageplan.astro';
 import { pfad } from '../data/pfad';
 import { naechsteChilbi, programm, lageplan } from '../data/chilbi';
-import dorf from '../assets/fotos/dorf.jpg';
+import schaukel from '../assets/fotos/schiffschaukel.jpg';
 import nacht from '../assets/fotos/karussell-nacht.jpg';
 import karussell from '../assets/fotos/karussell.jpg';
 import marroni from '../assets/fotos/marroni.jpg';
 import kafi from '../assets/fotos/kafi-wystube.jpg';
 const fotos = [
-  { src: karussell, alt: 'Karussell mit rot-weiss gestreiftem Dach auf der Dorfstrasse' },
+  { src: schaukel, alt: 'Schiffschaukel unter blauem Zeltdach' },
   { src: marroni, alt: 'Marroni in der Röstpfanne' },
   { src: kafi, alt: 'Mit Sonnenblumen und Kürbissen geschmückter Wagen mit dem Schild Kafi-u-Wystube' },
   { src: nacht, alt: 'Beleuchtetes Karussell bei Nacht' },
@@ -18,18 +18,13 @@ const fotos = [
 ---
 <Seite beschreibung={`Traditionelle Chilbi im Dorfkern von Wil ZH, ${naechsteChilbi.datum}: Beizli, Weindegustation, Musik, Karussell und Schiffschaukel.`}>
   <section class="auftakt" aria-label="Chilbi Wil">
-    <div class="dorf"><Image src={dorf} alt="Wil ZH mit Kirche, Rebberg und bewaldetem Hügel" widths={[800, 1300, 1749]} sizes="(max-width: 50rem) 190vw, 100vw" loading="eager" fetchpriority="high" /></div>
-    <div class="huelle buehne">
-      <img class="logo" src={pfad('logo.svg')} alt="" width="1420" height="803" />
-      <h1><span class="schild">Chilbi</span> <span class="schild">Wil</span></h1>
-      <p class="schild datum">{naechsteChilbi.datum}</p>
+    <div class="titel">
+      <h1>Chilbi Wil</h1>
+      <p class="datum">{naechsteChilbi.datum}</p>
     </div>
-  </section>
-
-  <section class="huelle einladung">
-    <h2>Wir freuen uns auf die Chilbi {naechsteChilbi.jahr}!</h2>
-    <div>
-      <p class="lead">Wir laden Sie herzlich zu unserer traditionellen Chilbi in Wil ein. An den vielen Standorten im Dorfkern erwartet Sie ein abwechslungsreiches Programm: ein feines Znacht, eine genussvolle Weindegustation oder gemütliches Beisammensein.</p>
+    <div class="bild"><Image src={karussell} alt="Karussell mit rot-weiss gestreiftem Dach auf der Dorfstrasse von Wil" widths={[500, 900, 1400, 2000]} sizes="(max-width: 50rem) 100vw, 55vw" loading="eager" fetchpriority="high" /></div>
+    <div class="text">
+      <p class="lead">Ein feines Znacht, eine genussvolle Weindegustation oder gemütliches Beisammensein: Wir laden Sie herzlich zu unserer traditionellen Chilbi im Dorfkern von Wil ZH ein.</p>
       <div class="knoepfe">
         <a class="knopf" href={pfad('chilbi-wil.ics')} download>In den Kalender eintragen</a>
         <a class="knopf zweit" href={pfad('anfahrt/')}>Anfahrt planen</a>
@@ -67,19 +62,20 @@ const fotos = [
   </div>
 </Seite>
 <style>
-  /* Das Logo zeigt Hügel, Kirche und Dorf. Darunter liegt dieselbe Aussicht als Foto. */
-  .auftakt { position: relative; height: clamp(36rem, 56vw, 56rem); }
-  .dorf { position: absolute; inset: 0; overflow: hidden; }
-  .dorf img { position: absolute; bottom: 0; width: 100%; height: 86%; object-fit: cover; object-position: 50% 0; filter: saturate(1.2) brightness(1.06); mask-image: linear-gradient(transparent, #000 38%); }
-  .buehne { position: relative; height: 100%; }
-  .logo { position: absolute; right: 0; top: 1.5%; width: 52%; }
-  h1 { position: absolute; left: 0; top: 17%; font-size: clamp(3.5rem, 8vw, 7.25rem); line-height: 1; }
-  h1 .schild { padding: .14em .24em .2em; }
-  h1 .schild:first-child { rotate: -10deg; }
-  h1 .schild:last-child { display: table; margin: -.06em 0 0 1.55em; }
-  .datum { position: absolute; left: 0; bottom: -.6em; margin: 0; max-width: none; font-size: clamp(2rem, 5.4vw, 4.5rem); padding: .25em .4em .3em; white-space: nowrap; }
-  .einladung { display: grid; grid-template-columns: 5fr 7fr; gap: 1.5rem 4rem; padding-block: clamp(5rem, 9vw, 8rem) clamp(3rem, 7vw, 5.5rem); }
-  .einladung .knoepfe { margin-top: 1.75rem; }
+  .auftakt {
+    display: grid; grid-template: 1fr auto auto 1fr / minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(2rem, 4vw, 4rem); min-height: clamp(30rem, 47vw, 46rem);
+    padding-left: max(var(--rand), calc((100cqw - var(--breite)) / 2));
+  }
+  .titel { grid-area: 2 / 1; }
+  .text { grid-area: 3 / 1; }
+  .bild { grid-area: 1 / 2 / -1 / 3; position: relative; overflow: hidden; border-bottom-left-radius: clamp(5rem, 14vw, 14rem); }
+  .bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  h1 { font-size: clamp(3.4rem, 7.6vw, 7rem); line-height: .95; letter-spacing: -.035em; }
+  .datum { font: 700 clamp(1.6rem, 3vw, 2.7rem)/1.15 var(--schild); letter-spacing: -.015em; color: var(--rot); margin: .5em 0 0; }
+  .text { margin-top: 1.75rem; }
+  .text .lead { max-width: 34ch; }
+  .text .knoepfe { margin-top: 1.5rem; }
   .plan { background: var(--hell); }
   .plan h2, #programm h2 { margin-bottom: .75rem; }
   .plan .lead { margin-bottom: 2rem; }
@@ -93,12 +89,9 @@ const fotos = [
   .fotos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   @media (max-width: 60rem) { .tage { grid-template-columns: 1fr; } }
   @media (max-width: 50rem) {
-    .auftakt { height: 43rem; }
-    .dorf img { height: 60%; object-position: 62% 0; }
-    .logo { left: 8%; right: auto; width: 84%; top: 1%; }
-    h1 { top: 31%; font-size: 4.2rem; }
-    .datum { font-size: min(9.2vw, 3rem); }
-    .einladung { grid-template-columns: 1fr; }
+    .auftakt { display: block; min-height: 0; padding: 1.25rem 0 3rem; }
+    .titel, .text { margin-inline: var(--rand); }
+    .bild { height: 82vw; margin: 1.5rem 0 0 var(--rand); border-bottom-left-radius: 28vw; }
     .fotos { grid-template-columns: 1fr 1fr; }
   }
 </style>

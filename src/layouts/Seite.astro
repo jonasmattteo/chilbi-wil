@@ -44,7 +44,7 @@ const event = {
     <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
     <header>
       <div class="huelle kopf">
-        {titel && <a class="logo" href={pfad()}><img src={pfad('logo.svg')} alt="Chilbi Wil, Startseite" width="124" height="70" /></a>}
+        <a class:list={["logo", { gross: !titel }]} href={pfad()}><img src={pfad('logo.svg')} alt="Chilbi Wil, Startseite" width="1420" height="803" /></a>
         <nav aria-label="Hauptmenü">
           <ul>
             {menue.map(([p, name]) => (
@@ -69,6 +69,8 @@ const event = {
 <style>
   header { background: #fff; position: relative; z-index: 2; }
   .kopf { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 2rem; padding-block: .75rem; }
+  .logo img { width: 8.5rem; height: auto; }
+  .gross img { width: clamp(11rem, 17vw, 15rem); }
   ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; }
   nav a { display: block; padding: .5rem 0; color: var(--tinte); text-decoration: none; font-weight: 600; box-shadow: inset 0 0 0 var(--rot); }
   nav a:hover { color: var(--rot-text); }
@@ -80,7 +82,8 @@ const event = {
   footer a { color: var(--tinte); }
   .fuss p { margin: 0; }
   @media (max-width: 44rem) {
-    .logo img { width: 96px; height: auto; }
+    .logo img { width: 6.5rem; }
+    .gross img { width: 11rem; }
     nav { width: 100%; }
     ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 1rem; }
   }

@@ -5,10 +5,13 @@ interface Props { titel: string; bild: ImageMetadata; alt: string }
 const { titel, bild, alt } = Astro.props;
 ---
 <div class="kopfbild">
-  <Image src={bild} alt={alt} widths={[600, 1200, bild.width]} sizes="100vw" loading="eager" />
-  <div class="huelle"><h1 class="schild">{titel}</h1></div>
+  <h1>{titel}</h1>
+  <div class="bild"><Image src={bild} alt={alt} widths={[600, 1000, Math.min(bild.width, 1700)]} sizes="(max-width: 50rem) 100vw, 60vw" loading="eager" /></div>
 </div>
 <style>
-  .kopfbild > img { width: 100%; height: clamp(11rem, 26vw, 22rem); object-fit: cover; }
-  h1 { font-size: clamp(2.4rem, 6vw, 4.25rem); padding: .24em .4em .28em; margin-top: -.85em; position: relative; rotate: -4deg; transform-origin: 0 100%; }
+  .kopfbild { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(2rem, 4vw, 4rem); align-items: end; padding-left: max(var(--rand), calc((100cqw - var(--breite)) / 2)); }
+  h1 { font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -.03em; }
+  .bild { overflow: hidden; border-bottom-left-radius: clamp(3rem, 9vw, 9rem); }
+  .bild img { width: 100%; height: clamp(10rem, 22vw, 20rem); object-fit: cover; }
+  @media (max-width: 50rem) { .kopfbild { grid-template-columns: 1fr; row-gap: 1rem; padding-top: .75rem; } }
 </style>

@@ -60,9 +60,9 @@ export const programm: { jahr: number; tage: { tag: string; punkte: Punkt[] }[] 
 /**
  * Standorte auf dem Lageplan.
  * punkte: Pixel [x, y] auf dem Flyer-Plan 2026 (1349 × 1916). `kartenausschnitt`
- * sagt, welcher Teil davon in src/assets/karte.png zu sehen ist.
+ * sagt, welcher Teil davon in public/karte.svg zu sehen ist.
  */
-export const kartenausschnitt = { x: 200, y: 40, breite: 1149, hoehe: 1750 };
+export const kartenausschnitt = { x: 290, y: 85, breite: 1080, hoehe: 1670 };
 export interface Standort { name: string; angebot?: string; punkte: [number, number][] }
 export interface Gruppe { titel: string; hinweis?: string; farbe: string; orte: Standort[] }
 export const lageplan: { jahr: number; gruppen: Gruppe[] } = {
