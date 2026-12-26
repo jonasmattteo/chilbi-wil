@@ -9,6 +9,8 @@ import nacht from '../assets/fotos/karussell-nacht.jpg';
 import karussell from '../assets/fotos/karussell.jpg';
 import marroni from '../assets/fotos/marroni.jpg';
 import kafi from '../assets/fotos/kafi-wystube.jpg';
+// Die Chilbi ist am Wochenende des ersten Oktobersonntags: Samstag, Sonntag, Montag.
+const ersterSonntag = 1 + ((7 - new Date(Date.UTC(programm.jahr, 9, 1)).getUTCDay()) % 7);
 const fotos = [
   { src: schaukel, alt: 'Schiffschaukel unter blauem Zeltdach' },
   { src: marroni, alt: 'Marroni in der Röstpfanne' },
@@ -44,12 +46,12 @@ const fotos = [
     <h2>Programm {programm.jahr}</h2>
     {programm.jahr !== naechsteChilbi.jahr && <p class="lead">So war es {programm.jahr}. Das Programm {naechsteChilbi.jahr} erscheint hier, sobald es feststeht.</p>}
     <div class="tage">
-      {programm.tage.map((t) => (
+      {programm.tage.map((t, i) => (
         <div>
-          <h3 class="schild">{t.tag}</h3>
+          <h3>{t.tag} <span>{ersterSonntag - 1 + i}. Oktober</span></h3>
           <ul>
             {t.punkte.map((p) => (
-              <li><b>{p.zeit}</b><span>{p.was}{p.wo && <span class="wo">{p.wo}</span>}</span></li>
+              <li><b>{p.zeit}</b><span>{p.was}{p.wo && <span class="wo">, {p.wo}</span>}</span></li>
             ))}
           </ul>
         </div>
@@ -79,15 +81,17 @@ const fotos = [
   .plan { background: var(--hell); }
   .plan h2, #programm h2 { margin-bottom: .75rem; }
   .plan .lead { margin-bottom: 2rem; }
-  .tage { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 2rem 1.5rem; }
-  .tage h3 { display: block; font-size: 1.5rem; padding: .5rem .8rem .6rem; margin-bottom: .75rem; }
-  .tage ul { list-style: none; margin: 0; padding: 0 .8rem; }
+  .tage { margin-top: 2rem; display: grid; grid-template: auto 1fr / 1fr 1fr; gap: 2.75rem clamp(2rem, 5vw, 5rem); }
+  .tage > :nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
+  .tage h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); letter-spacing: -.02em; margin-bottom: .6rem; }
+  .tage h3 span { color: var(--rot); white-space: nowrap; }
+  .tage ul { list-style: none; margin: 0; padding: 0; }
   .tage li { display: grid; grid-template-columns: 5.6rem 1fr; gap: .75rem; padding-block: .4rem; line-height: 1.4; }
   .tage b { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .wo { display: block; color: var(--grau); }
+  .wo { color: var(--grau); }
   .fotos { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: clamp(2rem, 5vw, 4rem); }
   .fotos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  @media (max-width: 60rem) { .tage { grid-template-columns: 1fr; } }
+  @media (max-width: 60rem) { .tage { grid-template: none / 1fr; } .tage > :nth-child(2) { grid-area: auto; } }
   @media (max-width: 50rem) {
     .auftakt { display: block; min-height: 0; padding: 1.25rem 0 3rem; }
     .titel, .text { margin-inline: var(--rand); }
