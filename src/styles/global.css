@@ -1,0 +1,48 @@
+:root {
+  --riegel: #9a2c1e;      /* Balken der Riegelhäuser */
+  --rot: #c93a26;         /* Logo-Rot, auf Weiss lesbar */
+  --putz: #ffffff;
+  --grund: #edf1f0;       /* kühler Kalkputz */
+  --laden: #1d4a3a;       /* Fensterläden */
+  --schiff: #1f4c9c;      /* Schiffschaukel */
+  --sonne: #f7bd2b;       /* Sonnenblumen */
+  --tinte: #1c2422;
+  --leise: #4d5a56;
+  --balken: clamp(8px, 1.1vw, 16px);
+  --breite: 74rem;
+  --rand: clamp(1rem, 4vw, 2.5rem);
+  --schrift: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --schild: 'Sansita', Georgia, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--grund); color: var(--tinte); font: 400 1.125rem/1.6 var(--schrift); }
+main { container-type: inline-size; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--schild); line-height: 1.08; margin: 0; text-wrap: balance; }
+h1 { font-weight: 900; font-size: clamp(2.6rem, 7vw, 4.75rem); }
+h2 { font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.75rem); }
+h3 { font-weight: 700; font-size: 1.4rem; }
+p { margin: 0 0 1em; max-width: 62ch; text-wrap: pretty; }
+a { color: var(--rot); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--schiff); outline-offset: 3px; }
+.huelle { width: min(100% - 2 * var(--rand), var(--breite)); margin-inline: auto; }
+.abschnitt { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.lead { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.5; }
+.hinweis { color: var(--leise); }
+.knopf {
+  display: inline-block; padding: .75rem 1.35rem; background: var(--laden); color: #fff;
+  font-weight: 700; text-decoration: none; border-radius: 4px;
+}
+.knopf:hover { background: #12352a; }
+.knopf.zweit { background: transparent; color: var(--laden); box-shadow: inset 0 0 0 2px var(--laden); }
+.knopf.zweit:hover { background: var(--laden); color: #fff; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: .75rem; }
+.spalten { display: grid; gap: 2rem clamp(2rem, 6vw, 5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.sprung { position: absolute; left: -999px; }
+.sprung:focus { left: 1rem; top: 1rem; z-index: 9; background: #fff; padding: .5rem 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

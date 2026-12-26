@@ -1,0 +1,12 @@
+---
+import Seite from '../layouts/Seite.astro';
+import { pfad } from '../data/pfad';
+---
+<Seite titel="Seite nicht gefunden" beschreibung="Diese Seite gibt es nicht.">
+  <div class="huelle abschnitt">
+    <h1>Diese Seite gibt es nicht</h1>
+    <p class="lead">Vielleicht wurde sie verschoben. Über das Menü oben finden Sie alle Seiten.</p>
+    <a class="knopf" href={pfad()}>Zur Startseite</a>
+  </div>
+</Seite>
+<style>h1 { margin-bottom: 1.5rem; }</style>

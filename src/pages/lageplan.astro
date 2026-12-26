@@ -1,0 +1,79 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Seite from '../layouts/Seite.astro';
+import Kopfbild from '../components/Kopfbild.astro';
+import bild from '../assets/fotos/dorfstrasse.jpg';
+import plan from '../assets/lageplan-2026.png';
+import { lageplan, naechsteChilbi } from '../data/chilbi';
+const gross = await getImage({ src: plan, format: 'webp', quality: 90 });
+---
+<Seite titel="Lageplan" beschreibung="Lageplan der Chilbi Wil ZH: alle Beizli, Weinbauern, Stände und Bahnen im Dorfkern.">
+  <Kopfbild titel="Lageplan" bild={bild} alt="Dorfstrasse von Wil während der Chilbi" />
+  <section class="huelle abschnitt">
+    <h2>Wer ist wo?</h2>
+    {lageplan.jahr !== naechsteChilbi.jahr && <p class="stand">Plan der Chilbi {lageplan.jahr}. Der Plan {naechsteChilbi.jahr} folgt vor der Chilbi.</p>}
+    <div class="raster">
+      <div class="plan">
+        <a href={gross.src} aria-label="Lageplan gross öffnen">
+          <Image src={plan} alt="Karte des Dorfkerns mit allen Standorten, die auch als Liste auf dieser Seite stehen" widths={[500, 900, 1349]} sizes="(max-width: 56rem) 100vw, 36rem" loading="eager" />
+          <span class="ring" hidden></span>
+        </a>
+        <p class="hinweis">Tippen Sie auf den Plan, um ihn gross zu öffnen.</p>
+      </div>
+      <div class="liste">
+        <p class="hinweis nurjs" hidden>Wählen Sie einen Standort, um ihn auf dem Plan zu sehen.</p>
+        {lageplan.gruppen.map((g) => (
+          <section class={g.farbe}>
+            <h3>{g.titel}</h3>
+            <ul>
+              {g.orte.map((o) => (
+                <li><button type="button" aria-pressed="false" data-x={o.x / plan.width * 100} data-y={o.y / plan.height * 100}>
+                  <span class="punkt">{o.nr}</span><span><strong>{o.name}</strong>{o.angebot && <span class="angebot">{o.angebot}</span>}</span>
+                </button></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</Seite>
+<script>
+  const ring = document.querySelector<HTMLElement>('.ring')!;
+  const flaeche = document.querySelector<HTMLElement>('.plan')!;
+  const knoepfe = document.querySelectorAll<HTMLButtonElement>('.liste button');
+  document.querySelector<HTMLElement>('.nurjs')!.hidden = false;
+  knoepfe.forEach((k) => k.addEventListener('click', () => {
+    const an = k.getAttribute('aria-pressed') !== 'true';
+    knoepfe.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    k.setAttribute('aria-pressed', String(an));
+    ring.hidden = !an;
+    if (!an) return;
+    ring.style.left = `${k.dataset.x}%`;
+    ring.style.top = `${k.dataset.y}%`;
+    // Auf dem Handy steht der Plan über der Liste: zum markierten Punkt scrollen.
+    if (matchMedia('(max-width: 56rem)').matches) ring.scrollIntoView({ block: 'center' });
+    else flaeche.scrollIntoView({ block: 'nearest' });
+  }));
+</script>
+<style>
+  .stand { margin-top: .75rem; }
+  .raster { display: grid; grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); gap: 2rem 4rem; margin-top: 2rem; align-items: start; }
+  .plan { position: sticky; top: 1rem; }
+  .plan a { position: relative; display: block; overflow: hidden; }
+  .plan img { width: 100%; }
+  .plan .hinweis { margin-top: .6rem; }
+  .ring { position: absolute; width: 13%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 5px solid var(--schiff); box-shadow: 0 0 0 3px #fff, inset 0 0 0 3px #fff, 0 0 0 200vmax rgb(28 36 34 / .35); transition: left .35s, top .35s; }
+  .ring[hidden] { display: none; }
+  .liste section { margin-bottom: 2rem; }
+  h3 { margin-bottom: .5rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 1.7rem 1fr; gap: .75rem; padding: .4rem .5rem; margin-left: -.5rem; line-height: 1.35; border-radius: 4px; }
+  button:hover { background: #dde5e2; }
+  button[aria-pressed='true'] { background: #fff; box-shadow: inset 0 0 0 2px var(--schiff); }
+  button:focus-visible { outline: 3px solid var(--schiff); }
+  .angebot { display: block; color: var(--leise); }
+  .punkt { width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: .95rem; font-weight: 700; background: var(--c); }
+  .rot { --c: #d54d3a } .gruen { --c: #29a85c } .grau { --c: #5b5a57 } .blau { --c: var(--schiff) }
+  @media (max-width: 56rem) { .raster { grid-template-columns: minmax(0, 1fr); } .plan { position: static; } }
+</style>

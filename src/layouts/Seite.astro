@@ -1,0 +1,88 @@
+---
+import '@fontsource/sansita/700.css';
+import '@fontsource/sansita/800.css';
+import '@fontsource/sansita/900.css';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { pfad } from '../data/pfad';
+import { naechsteChilbi } from '../data/chilbi';
+
+interface Props { titel?: string; beschreibung: string }
+const { titel, beschreibung } = Astro.props;
+const seitentitel = titel ? `${titel} – Chilbi Wil ZH` : `Chilbi Wil ZH, ${naechsteChilbi.datum}`;
+const url = new URL(Astro.url.pathname, Astro.site);
+const bild = new URL(pfad('teilen.jpg'), Astro.site);
+const menue = [
+  ['', 'Programm'], ['lageplan/', 'Lageplan'], ['anfahrt/', 'Anfahrt'],
+  ['verein/', 'Verein'], ['links/', 'Links'], ['anmeldung/', 'Anmeldung'],
+];
+const event = {
+  '@context': 'https://schema.org', '@type': 'Festival', name: `Chilbi Wil ${naechsteChilbi.jahr}`,
+  startDate: naechsteChilbi.von, endDate: naechsteChilbi.bis, image: bild.href, url: new URL(pfad(), Astro.site).href,
+  location: { '@type': 'Place', name: 'Dorfkern Wil ZH', address: { '@type': 'PostalAddress', postalCode: '8196', addressLocality: 'Wil', addressRegion: 'ZH', addressCountry: 'CH' } },
+};
+---
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seitentitel}</title>
+    <meta name="description" content={beschreibung} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/png" href={pfad('favicon.png')} />
+    <link rel="sitemap" href={pfad('sitemap-index.xml')} />
+    <meta name="theme-color" content="#9a2c1e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_CH" />
+    <meta property="og:title" content={seitentitel} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={bild} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!titel && <script is:inline type="application/ld+json" set:html={JSON.stringify(event)} />}
+  </head>
+  <body>
+    <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+    <header>
+      <div class="huelle kopf">
+        <a class="logo" href={pfad()}><Image src={logo} alt="Chilbi Wil, Startseite" width={101} height={70} densities={[1, 2]} loading="eager" /></a>
+        <nav aria-label="Hauptmenü">
+          <ul>
+            {menue.map(([p, name]) => (
+              <li><a href={pfad(p)} aria-current={Astro.url.pathname === pfad(p) ? 'page' : undefined}>{name}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="inhalt"><slot /></main>
+    <footer>
+      <div class="huelle fuss">
+        <p><strong>Chilbiverein Wil</strong><br />8196 Wil ZH</p>
+        <p>Nächste Chilbi<br /><strong>{naechsteChilbi.datum}</strong></p>
+        <p><a href={pfad('verein/')}>Verein und Vorstand</a><br /><a href={pfad('anmeldung/')}>Stand oder Beizli anmelden</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  header { background: #fff; }
+  .kopf { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 2rem; padding-block: .75rem; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 0; padding: 0; }
+  nav a { display: block; padding: .5rem 0; color: var(--tinte); text-decoration: none; font-weight: 600; border-bottom: 3px solid transparent; }
+  nav a:hover { border-color: var(--sonne); }
+  nav a[aria-current] { border-color: var(--riegel); }
+  footer { background: var(--laden); color: #fff; }
+  footer a { color: #fff; }
+  .fuss { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; padding-block: 2.5rem; }
+  .fuss p { margin: 0; }
+  @media (max-width: 44rem) {
+    .logo img { width: 78px; height: auto; }
+    .kopf { padding-bottom: .5rem; }
+    nav { width: 100%; }
+    ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 1rem; }
+  }
+</style>

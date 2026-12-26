@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Seite from '../layouts/Seite.astro';
+import Kopfbild from '../components/Kopfbild.astro';
+import bild from '../assets/fotos/trommler.jpg';
+import { links } from '../data/chilbi';
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/logos/*', { eager: true });
+const logo = (n: string) => logos[`../assets/logos/${n}`].default;
+---
+<Seite titel="Links" beschreibung="Gemeinde, Vereine und Firmen rund um die Chilbi Wil ZH.">
+  <Kopfbild titel="Links" bild={bild} alt="Trommelgruppe spielt vor einem Haus im Dorf" />
+  <div class="huelle abschnitt">
+    {links.map((g) => (
+      <section>
+        <h2>{g.titel}</h2>
+        <ul>
+          {g.eintraege.map((e) => {
+            const Tag = e.url ? 'a' : 'div';
+            return (
+              <li><Tag class="karte" href={e.url}>
+                <span class="logo">{e.logo ? <Image src={logo(e.logo)} alt="" width={Math.min(360, logo(e.logo).width)} /> : <span class="ersatz">{e.name}</span>}</span>
+                {e.logo && <span class="name">{e.name}</span>}
+              </Tag></li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Seite>
+<style>
+  section + section { margin-top: 3rem; }
+  ul { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+  .karte { background: #fff; height: 100%; min-height: 12rem; padding: 1.25rem; display: grid; grid-template-rows: 7rem auto; gap: 1rem; border-radius: 4px; color: var(--tinte); }
+  a.karte:hover { box-shadow: 0 0 0 3px var(--sonne); }
+  .logo { display: grid; place-items: center; min-width: 0; }
+  .logo img { max-height: 7rem; width: auto; max-width: 100%; object-fit: contain; }
+  .ersatz { font: 800 1.7rem/1.1 var(--schild); text-align: center; color: var(--laden); }
+  .karte:has(.ersatz) { grid-template-rows: 1fr; text-decoration: none; }
+  .name { font-weight: 700; }
+</style>

@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import Seite from '../layouts/Seite.astro';
+import Strebe from '../components/Strebe.astro';
+import { pfad } from '../data/pfad';
+import { naechsteChilbi, programm, lageplan } from '../data/chilbi';
+import nacht from '../assets/fotos/karussell-nacht.jpg';
+import karussell from '../assets/fotos/karussell.jpg';
+import marroni from '../assets/fotos/marroni.jpg';
+import kafi from '../assets/fotos/kafi-wystube.jpg';
+import schaukel from '../assets/fotos/schiffschaukel.jpg';
+import strasse from '../assets/fotos/dorfstrasse.jpg';
+
+const aktuell = programm.jahr === naechsteChilbi.jahr;
+const speisen = lageplan.gruppen.slice(0, 2).flatMap((g) => g.orte).filter((o) => o.angebot);
+---
+<Seite beschreibung={`Traditionelle Chilbi im Dorfkern von Wil ZH, ${naechsteChilbi.datum}: Beizli, Weindegustation, Musik, Karussell und Schiffschaukel.`}>
+  <section class="fassade" aria-label="Chilbi Wil">
+    <div class="foto a"><Image src={nacht} alt="Beleuchtetes Karussell bei Nacht vor den Häusern im Dorfkern" widths={[400, 800, 1200]} sizes="(max-width: 50rem) 50vw, 27vw" loading="eager" /></div>
+    <div class="schild">
+      <h1>Chilbi Wil</h1>
+      <p class="datum">{naechsteChilbi.datum}</p>
+      <p class="ort">Samstag bis Montag im Dorfkern von Wil ZH</p>
+    </div>
+    <div class="foto b"><Image src={karussell} alt="Karussell mit rot-weiss gestreiftem Dach auf der Dorfstrasse" widths={[400, 800, 1200]} sizes="(max-width: 50rem) 50vw, 27vw" loading="eager" /></div>
+    <div class="s1"><Strebe art="auf" /></div>
+    <div class="foto c"><Image src={marroni} alt="Marroni in der Röstpfanne" widths={[400, 800]} sizes="(max-width: 50rem) 50vw, 27vw" loading="eager" /></div>
+    <div class="s2"><Strebe art="kreuz" /></div>
+    <div class="foto d"><Image src={kafi} alt="Mit Sonnenblumen und Kürbissen geschmückter Wagen mit dem Schild Kafi-u-Wystube" widths={[400, 800, 1200]} sizes="(max-width: 50rem) 50vw, 27vw" loading="eager" /></div>
+    <div class="s3"><Strebe art="ab" /></div>
+  </section>
+
+  <section class="huelle abschnitt einladung">
+    <h2>Wir freuen uns auf die Chilbi {naechsteChilbi.jahr}!</h2>
+    <div>
+      <p class="lead">Wir laden Sie herzlich zu unserer traditionellen Chilbi in Wil ein. An den vielen Standorten im Dorfkern erwartet Sie ein abwechslungsreiches Programm: ein feines Znacht, eine genussvolle Weindegustation oder gemütliches Beisammensein.</p>
+      <div class="knoepfe">
+        <a class="knopf" href={pfad('chilbi-wil.ics')} download>In den Kalender eintragen</a>
+        <a class="knopf zweit" href={pfad('anfahrt/')}>Anfahrt planen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="programm" id="programm">
+    <div class="huelle">
+      <h2>Programm {programm.jahr}</h2>
+      {!aktuell && <p>So war es {programm.jahr}. Das Programm {naechsteChilbi.jahr} erscheint hier, sobald es feststeht.</p>}
+      <div class="tage">
+        {programm.tage.map((t, i) => (
+          <div class="spalte"><div class="tag">
+            <h3>{t.tag}</h3>
+            <ul>
+              {t.punkte.map((p) => (
+                <li><span class="zeit">{p.zeit}</span><span><strong>{p.was}</strong>{p.wo && <span class="wo">{p.wo}</span>}</span></li>
+              ))}
+            </ul>
+          </div>{i !== 1 && <div class="fuellung"><Strebe art={i ? 'ab' : 'auf'} /></div>}</div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="huelle abschnitt essen">
+    <div>
+      <h2>Was es zu essen und zu trinken {lageplan.jahr === naechsteChilbi.jahr ? 'gibt' : 'gab'}</h2>
+      <p>An der Chilbi {lageplan.jahr}, bei Vereinen, Weinbauern und Ständen:</p>
+      <dl>
+        {speisen.map((o) => <div><dt>{o.angebot}</dt><dd>{o.name}</dd></div>)}
+      </dl>
+      <a class="knopf zweit" href={pfad('lageplan/')}>Alle Standorte auf dem Lageplan</a>
+    </div>
+    <div class="bilder">
+      <Image src={strasse} alt="Besucherinnen und Besucher auf der Dorfstrasse, im Hintergrund das Karussell" widths={[400, 800]} sizes="(max-width: 50rem) 100vw, 35vw" />
+      <Image src={schaukel} alt="Schiffschaukel unter blauem Zeltdach" widths={[400, 800, 1200]} sizes="(max-width: 50rem) 100vw, 35vw" />
+    </div>
+  </section>
+</Seite>
+<style>
+  .fassade {
+    background: var(--riegel); padding: var(--balken) 0; display: grid; gap: var(--balken);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: clamp(16rem, 32vw, 27rem) clamp(8rem, 15vw, 13rem);
+    grid-template-areas: 'a a a s s s s s s b b b' 'e e c c c f f d d d g g';
+  }
+  .a { grid-area: a } .b { grid-area: b } .c { grid-area: c } .d { grid-area: d } .schild { grid-area: s }
+  .s1 { grid-area: e } .s2 { grid-area: f } .s3 { grid-area: g }
+  .s1, .s2, .s3 { display: grid; }
+  .foto { position: relative; overflow: hidden; }
+  .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .b img { object-position: 40% 50%; }
+  .d img { object-position: 50% 20%; }
+  .schild { background: var(--putz); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 1.25rem; }
+  .schild h1 { font-size: clamp(3.6rem, 9.6vw, 9rem); line-height: .92; color: var(--rot); }
+  .schild p { margin: 0; }
+  .schild .datum { font: 800 clamp(1.7rem, 3.4vw, 3.1rem)/1.1 var(--schild); margin-top: .5em; }
+  .schild .ort { margin-top: .5rem; font-size: clamp(1.05rem, 1.5vw, 1.3rem); }
+
+  .einladung { display: grid; grid-template-columns: 5fr 7fr; gap: 1.5rem 4rem; }
+  .einladung .knoepfe { margin-top: 1.75rem; }
+
+  .programm { background: var(--laden); color: #fff; padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .programm h2 { margin-bottom: 1rem; }
+  .tage { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: var(--balken); padding: var(--balken); background: var(--riegel); }
+  .spalte { display: flex; flex-direction: column; gap: var(--balken); }
+  .spalte:nth-child(2) .tag { flex: 1; }
+  .fuellung { flex: 1; display: grid; min-height: 0; }
+  .tag { background: var(--putz); color: var(--tinte); padding: clamp(1.25rem, 2.2vw, 2rem); }
+  .tag h3 { font-size: 2rem; font-weight: 800; color: var(--rot); margin-bottom: 1rem; }
+  .tag ul { list-style: none; margin: 0; padding: 0; }
+  .tag li { display: grid; grid-template-columns: 5.4rem 1fr; gap: .75rem; padding-block: .55rem; line-height: 1.35; }
+  .zeit { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag strong { font-weight: 700; }
+  .wo { display: block; color: var(--leise); }
+
+  .essen { display: grid; grid-template-columns: 7fr 5fr; gap: 3rem 4rem; }
+  .essen h2 { margin-bottom: 1rem; }
+  dl { margin: 1.5rem 0 2rem; }
+  dl div { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding-block: .4rem; line-height: 1.35; }
+  dt { font: 700 1.2rem/1.25 var(--schild); }
+  dd { margin: 0; color: var(--leise); }
+  .bilder { display: grid; gap: var(--balken); align-content: start; }
+  .bilder img { width: 100%; object-fit: cover; }
+  .bilder img:first-child { aspect-ratio: 4 / 5; }
+
+  @media (max-width: 60rem) { .tage { grid-template-columns: 1fr; } .fuellung { display: none; } }
+  @media (max-width: 50rem) {
+    .fassade {
+      grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: 9.5rem auto 8.5rem 6.5rem;
+      grid-template-areas: 'a a a b b b' 's s s s s s' 'e e c c c c' 'd d d d g g';
+    }
+    .s2 { display: none; }
+    .schild { padding-block: 2.25rem; }
+    .einladung, .essen { grid-template-columns: 1fr; }
+  }
+</style>

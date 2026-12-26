@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import Seite from '../layouts/Seite.astro';
+import Kopfbild from '../components/Kopfbild.astro';
+import bild from '../assets/fotos/riegelhaus.jpg';
+import brunnen from '../assets/fotos/brunnen.jpg';
+import { pfad } from '../data/pfad';
+import { verein, naechsteChilbi } from '../data/chilbi';
+---
+<Seite titel="Verein" beschreibung="Der Chilbiverein Wil ZH: Geschichte, Termine, Vorstand, Statuten und Reglement.">
+  <Kopfbild titel="Verein" bild={bild} alt="Rotes Riegelhaus mit Dorfbrunnen in Wil" />
+  <section class="huelle abschnitt geschichte">
+    <div>
+      <h2>Wofür der Chilbiverein steht</h2>
+      <p class="lead">Die Chilbi findet seit vielen Jahren am ersten Wochenende im Oktober statt. Den Chilbiverein gibt es seit 2008.</p>
+      <p>Ins Leben gerufen haben den Anlass vor Jahrzehnten die Weinbauern, um ihre Weine anzupreisen. Nach und nach beteiligten sich die Vereine und sorgten mit Speis und Trank für das leibliche Wohl. Für sie war das ein lukrativer Zustupf in die Vereinskasse, und mit der traditionellen Schiffschaukel wurde daraus die Chilbi.</p>
+      <p>Mit der Zeit kamen immer mehr Fragen auf, wer an der Chilbi mitmachen darf. Darum wurde der Chilbiverein gegründet: Hier besprechen die Mitglieder das und stimmen darüber ab.</p>
+      <h3>Wer mitmachen darf</h3>
+      <p>Zugelassen sind einheimische Privatpersonen und Vereine. Auswärtige sind nur mit Handwerk und Gewerbe zugelassen. Speiseangebote von auswärts (Food Trucks) werden nicht toleriert.</p>
+    </div>
+    <Image src={brunnen} alt="Dorfbrunnen, für die Chilbi mit Sonnenblumen geschmückt" widths={[400, 800]} sizes="(max-width: 50rem) 100vw, 30vw" />
+  </section>
+  <section class="weiss">
+    <div class="huelle abschnitt spalten">
+      <div>
+        <h2>Termine</h2>
+        <h3>Generalversammlung</h3>
+        <p>{verein.gv.datum}<br />{verein.gv.ort}</p>
+        <h3>Nächste Chilbi</h3>
+        <p>{naechsteChilbi.datum}</p>
+      </div>
+      <div>
+        <h2>Vorstand</h2>
+        <dl>{verein.vorstand.map((v) => <div><dt>{v.amt}</dt><dd>{v.name}</dd></div>)}</dl>
+      </div>
+      <div>
+        <h2>Dokumente</h2>
+        <p><a href={pfad('dokumente/statuten.pdf')}>Statuten (PDF, 2008)</a></p>
+        <p><a href={pfad('dokumente/reglement.pdf')}>Reglement (PDF, 2008)</a></p>
+      </div>
+    </div>
+  </section>
+</Seite>
+<style>
+  .geschichte { display: grid; grid-template-columns: 7fr 4fr; gap: 2.5rem 4rem; align-items: start; }
+  .geschichte img { width: 100%; }
+  h2 { margin-bottom: 1.25rem; }
+  h3 { margin: 1.5rem 0 .35rem; }
+  .weiss { background: #fff; }
+  .weiss h2 + h3 { margin-top: 0; }
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding-block: .25rem; }
+  dt { color: var(--leise); }
+  dd { margin: 0; font-weight: 700; }
+  @media (max-width: 50rem) { .geschichte { grid-template-columns: 1fr; } }
+</style>
