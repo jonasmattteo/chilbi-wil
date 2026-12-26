@@ -95,7 +95,7 @@ const event = {
 <style>
   /* Der Kopf klebt oben: ganz oben durchsichtig, beim Scrollen wie Milchglas. */
   header { position: fixed; inset: 0 0 auto; z-index: 10; transition: background-color .25s; }
-  header.gescrollt { background: rgb(255 255 255 / .55); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); }
+  header.gescrollt { background: rgb(255 255 255 / .55); backdrop-filter: blur(16px) saturate(1.5); }
   .kopf { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: .75rem; }
   .logo img { width: 8.5rem; height: auto; transition: width .25s; }
   .start .logo img { width: clamp(10rem, 14vw, 13rem); }
