@@ -134,7 +134,7 @@ export const lageplan: { jahr: number; gruppen: Gruppe[] } = {
       titel: 'Gut zu wissen',
       farbe: 'blau',
       orte: [
-        { name: 'Haltestelle Postauto und Festbus', punkte: [[795, 132]] },
+        { name: 'Haltestelle Postauto', punkte: [[795, 132]] },
         { name: 'WC', punkte: [[806, 315], [856, 527], [627, 1102], [867, 1515], [1241, 1540]] },
         { name: 'Information', punkte: [[715, 197], [866, 598], [906, 1706]] },
       ],
@@ -143,7 +143,7 @@ export const lageplan: { jahr: number; gruppen: Gruppe[] } = {
 };
 
 /** Gruppen mit dem Zeichen, das auf Karte, Liste und Flyer im Punkt steht: fortlaufende Nummer oder H, WC, i. */
-const zeichen: Record<string, string> = { 'Haltestelle Postauto und Festbus': 'H', WC: 'WC', Information: 'i' };
+const zeichen: Record<string, string> = { 'Haltestelle Postauto': 'H', WC: 'WC', Information: 'i' };
 let nummer = 0;
 export const gruppen = lageplan.gruppen.map((g) => ({
   ...g,
